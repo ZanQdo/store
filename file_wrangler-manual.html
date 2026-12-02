@@ -7,23 +7,37 @@
                 <span style="white-space:nowrap; margin-right:8px;">File Wrangler</span>
                 <span style="white-space:nowrap; color:#3b82f6; font-weight:300;">User Manual</span>
             </h1>
-            <p style="margin:0; color:#64748b; font-size:14px;">Batch Processing Automation for Blender</p>
+            <p style="margin:0; color:#64748b; font-size:14px;">Batch Processing, File Renaming &amp; Project Remapping for Blender</p>
         </div>
 
-        <!-- 1. Introduction -->
+        <!-- 01. Introduction -->
         <div style="margin-bottom:40px;">
             <h2 style="font-size:20px; font-weight:700; color:#1e293b; margin-bottom:16px; display:flex; align-items:center;">
                 <span style="background:#eff6ff; color:#3b82f6; font-size:12px; padding:4px 8px; border-radius:6px; margin-right:12px;">01</span> Introduction
             </h2>
             <p style="margin-bottom:16px;">
-                Welcome to <strong style="color:#0f172a;">File Wrangler</strong>! This powerful pipeline tool automates repetitive tasks across multiple <code style="background-color:#e2e8f0; color:#0f172a; padding:2px 6px; border-radius:4px; font-size:13px; font-family:monospace;">.blend</code> files. Whether you need to clean up entire project directories, change file settings, run custom Python scripts, or unify workspace layouts, File Wrangler saves you hours of manual work by handling it all in one go.
+                Welcome to <strong style="color:#0f172a;">File Wrangler</strong>! This pipeline tool automates repetitive file management tasks across entire Blender projects. Whether you need to batch-process <code style="background-color:#e2e8f0; color:#0f172a; padding:2px 6px; border-radius:4px; font-size:13px; font-family:monospace;">.blend</code> files, bulk-rename assets on disk, or reorganize a complex project folder without breaking a single link, File Wrangler handles it safely in one unified interface.
             </p>
-            <p>
-                The core philosophy is simple: set your target files, configure your actions, and let the batch processor safely execute them in the background.
+            <p style="margin-bottom:16px;">
+                File Wrangler is organized into three dedicated <strong style="color:#0f172a;">Tool Modes</strong> at the top of the panel:
             </p>
+            <div style="display:flex; flex-wrap:wrap; margin:0 -6px;">
+                <div style="flex:1 1 190px; margin:6px; background-color:#f8fafc; border:1px solid #e2e8f0; padding:14px; border-radius:8px; box-sizing:border-box;">
+                    <strong style="color:#0f172a; display:block; margin-bottom:4px; font-size:14px;">Actions</strong>
+                    <p style="font-size:13px; margin:0;">Run batch operations, scripts, cleanup, and path/compression changes across <code style="font-family:monospace;">.blend</code> files.</p>
+                </div>
+                <div style="flex:1 1 190px; margin:6px; background-color:#f8fafc; border:1px solid #e2e8f0; padding:14px; border-radius:8px; box-sizing:border-box;">
+                    <strong style="color:#0f172a; display:block; margin-bottom:4px; font-size:14px;">Rename</strong>
+                    <p style="font-size:13px; margin:0;">Batch rename files and directories directly on disk using find/replace, regex, prefixes, suffixes, and case rules.</p>
+                </div>
+                <div style="flex:1 1 190px; margin:6px; background-color:#f8fafc; border:1px solid #e2e8f0; padding:14px; border-radius:8px; box-sizing:border-box;">
+                    <strong style="color:#0f172a; display:block; margin-bottom:4px; font-size:14px;">Remap</strong>
+                    <p style="font-size:13px; margin:0;">3-stage hash-tracked workflow to move or rename project files and automatically relink internal Blender references.</p>
+                </div>
+            </div>
         </div>
 
-        <!-- 2. Installation -->
+        <!-- 02. Installation -->
         <div style="margin-bottom:40px;">
             <h2 style="font-size:20px; font-weight:700; color:#1e293b; margin-bottom:16px; display:flex; align-items:center;">
                 <span style="background:#eff6ff; color:#3b82f6; font-size:12px; padding:4px 8px; border-radius:6px; margin-right:12px;">02</span> Installation
@@ -40,102 +54,178 @@
             </div>
         </div>
 
-        <!-- 3. Configuration & I/O -->
+        <!-- 03. Setup, Inputs & Filters -->
         <div style="margin-bottom:40px;">
             <h2 style="font-size:20px; font-weight:700; color:#1e293b; margin-bottom:16px; display:flex; align-items:center;">
-                <span style="background:#eff6ff; color:#3b82f6; font-size:12px; padding:4px 8px; border-radius:6px; margin-right:12px;">03</span> Setup &amp; Inputs
+                <span style="background:#eff6ff; color:#3b82f6; font-size:12px; padding:4px 8px; border-radius:6px; margin-right:12px;">03</span> Setup, Inputs &amp; Filters
             </h2>
-            <p style="margin-bottom:20px; font-size:14px; color:#64748b;">Press <strong style="color:#0f172a; border:1px solid #cbd5e1; border-radius:4px; padding:0 4px; font-size:12px;">N</strong> in the 3D Viewport to open the Sidebar and locate the <strong>File Wrangler</strong> tab.</p>
+            <p style="margin-bottom:20px; font-size:14px; color:#64748b;">Press <kbd style="color:#0f172a; background-color:#f8fafc; border:1px solid #cbd5e1; border-radius:4px; padding:1px 6px; font-size:12px; font-family:monospace;">N</kbd> in the 3D Viewport to open the Sidebar and locate the <strong style="color:#0f172a;">File Wrangler</strong> tab.</p>
             
             <div style="margin-bottom:24px;">
                 <h3 style="font-size:16px; font-weight:600; color:#0f172a; margin-bottom:12px; padding-bottom:8px; border-bottom:1px solid #f1f5f9;">3.1 Input Modes</h3>
-                <p style="font-size:14px; margin-bottom:12px;">Choose how to target your files. File Wrangler offers two distinct workflows:</p>
+                <p style="font-size:14px; margin-bottom:12px;">Choose how to target your files in <strong style="color:#0f172a;">Actions</strong> and <strong style="color:#0f172a;">Remap</strong> modes (<strong style="color:#0f172a;">Rename</strong> always operates on a Source Directory):</p>
                 
                 <div style="display:flex; flex-wrap:wrap; margin:0 -6px;">
                     <!-- Directory Search Card -->
                     <div style="flex:1 1 280px; margin:6px; background-color:#f8fafc; border:1px solid #e2e8f0; padding:16px; border-radius:8px; box-sizing:border-box;">
                         <strong style="color:#0f172a; display:block; margin-bottom:8px;">Directory Search</strong>
-                        <p style="font-size:13px; margin:0;">Target an entire folder. Supports recursive searching (scanning all subdirectories) and filtering using inclusive/exclusive filename keywords.</p>
+                        <p style="font-size:13px; margin:0;">Target an entire folder. Supports <strong style="color:#0f172a;">Search Recursively</strong> (scanning all subdirectories) along with inline file and directory filters.</p>
                     </div>
                     <!-- Custom List Card -->
                     <div style="flex:1 1 280px; margin:6px; background-color:#f8fafc; border:1px solid #e2e8f0; padding:16px; border-radius:8px; box-sizing:border-box;">
                         <strong style="color:#0f172a; display:block; margin-bottom:8px;">Custom File List</strong>
-                        <p style="font-size:13px; margin:0;">Curate a precise batch. Manually add specific <code style="font-family:monospace;">.blend</code> files to a list, bypassing entire folders and filters completely.</p>
+                        <p style="font-size:13px; margin:0;">Curate a precise batch. Manually add, remove, or clear specific <code style="font-family:monospace;">.blend</code> files, bypassing folder scans and filters.</p>
                     </div>
                 </div>
             </div>
 
-            <div>
+            <div style="margin-bottom:24px;">
                 <h3 style="font-size:16px; font-weight:600; color:#0f172a; margin-bottom:12px; padding-bottom:8px; border-bottom:1px solid #f1f5f9;">3.2 Output &amp; Logging</h3>
                 <ul style="font-size:14px; padding-left:20px; color:#334155; margin-bottom:0;">
-                    <li style="margin-bottom:8px;"><strong>Output Directory (Recommended):</strong>
+                    <li style="margin-bottom:8px;"><strong>Output Directory (Optional, Actions &amp; Rename modes):</strong>
                         <ul style="margin-top:4px; margin-bottom:8px;">
-                            <li style="margin-bottom:4px;"><em>If set:</em> Copies your exact folder structure and saves the modified files here. <strong>This is non-destructive and safe.</strong></li>
-                            <li><em>If blank:</em> Overwrites the original files in place. <strong>Use with caution.</strong></li>
+                            <li style="margin-bottom:4px;"><em>If set:</em> Preserves your folder structure and saves modified or renamed copies here. <strong>This is non-destructive and safe.</strong> (In Custom File List mode, files are saved flat into the Output Directory.)</li>
+                            <li><em>If blank:</em> Overwrites or renames the original files in place. <strong>Use with caution.</strong></li>
                         </ul>
                     </li>
-                    <li><strong>Write Log File:</strong> Creates a detailed <code style="font-family:monospace;">file_wrangler_log.txt</code> in the output directory, recording every modified file, error, or custom script printout.</li>
+                    <li><strong>Write Log File:</strong> Saves a plain-text <code style="font-family:monospace;">.txt</code> log in the output (or source) directory recording processed items, changes, and any errors for the active mode.</li>
                 </ul>
+            </div>
+
+            <div>
+                <h3 style="font-size:16px; font-weight:600; color:#0f172a; margin-bottom:12px; padding-bottom:8px; border-bottom:1px solid #f1f5f9;">3.3 Inline Filters</h3>
+                <p style="font-size:14px; margin-bottom:12px;">Available whenever <strong style="color:#0f172a;">Directory Search</strong> or <strong style="color:#0f172a;">Rename</strong> mode is active. Enter comma-separated keywords (case-insensitive) to narrow down your batch:</p>
+                <div style="display:flex; flex-wrap:wrap; margin:0 -6px;">
+                    <div style="flex:1 1 280px; margin:6px; background-color:#f8fafc; border:1px solid #e2e8f0; padding:14px; border-radius:8px; box-sizing:border-box;">
+                        <strong style="color:#0f172a; display:block; margin-bottom:4px; font-size:13px;">Inc Files / Exc Files</strong>
+                        <p style="font-size:13px; margin:0; color:#334155;">Include only filenames containing keywords (e.g., <code style="font-family:monospace;">character, prop</code>) or skip filenames matching keywords (e.g., <code style="font-family:monospace;">test, old, backup</code>).</p>
+                    </div>
+                    <div style="flex:1 1 280px; margin:6px; background-color:#f8fafc; border:1px solid #e2e8f0; padding:14px; border-radius:8px; box-sizing:border-box;">
+                        <strong style="color:#0f172a; display:block; margin-bottom:4px; font-size:13px;">Inc Dirs / Exc Dirs</strong>
+                        <p style="font-size:13px; margin:0; color:#334155;">Target or skip entire folder paths using folder names or path fragments (e.g., <code style="font-family:monospace;">shots, pro/assets</code> or <code style="font-family:monospace;">.git, renders, cache</code>).</p>
+                    </div>
+                </div>
             </div>
         </div>
 
-        <!-- 4. Actions -->
+        <!-- 04. Actions Mode -->
         <div style="margin-bottom:40px;">
             <h2 style="font-size:20px; font-weight:700; color:#1e293b; margin-bottom:16px; display:flex; align-items:center;">
-                <span style="background:#eff6ff; color:#3b82f6; font-size:12px; padding:4px 8px; border-radius:6px; margin-right:12px;">04</span> Actions Toolkit
+                <span style="background:#eff6ff; color:#3b82f6; font-size:12px; padding:4px 8px; border-radius:6px; margin-right:12px;">04</span> Actions Mode
             </h2>
-            <p style="margin-bottom:20px; font-size:14px; color:#64748b;">Select one or more actions to perform sequentially on every targeted file.</p>
+            <p style="margin-bottom:20px; font-size:14px; color:#64748b;">Select one or more actions to perform sequentially on every targeted <code style="font-family:monospace;">.blend</code> file.</p>
             
             <div style="display:flex; flex-wrap:wrap; margin:0 -6px;">
                 <!-- Overwrite UI -->
                 <div style="flex:1 1 280px; margin:6px; background:#f8fafc; padding:16px; border-radius:8px; border:1px solid #e2e8f0; box-sizing:border-box;">
-                    <strong style="color:#0f172a; display:block; margin-bottom:4px;">Overwrite UI</strong>
-                    <p style="font-size:13px; color:#334155; margin:0;">Forces all processed files to adopt your <strong>current window layout</strong> and workspace setup upon saving.</p>
-                </div>
-
-                <!-- Run Script -->
-                <div style="flex:1 1 280px; margin:6px; background:#f8fafc; padding:16px; border-radius:8px; border:1px solid #e2e8f0; box-sizing:border-box;">
-                    <strong style="color:#0f172a; display:block; margin-bottom:4px;">Run Custom Script</strong>
-                    <p style="font-size:13px; color:#334155; margin:0;">Execute a Python script on every file. Load from an external <code style="font-family:monospace;">.py</code> file or select an internal text block.</p>
+                    <strong style="color:#0f172a; display:block; margin-bottom:4px;">Overwrite UI (Use Current)</strong>
+                    <p style="font-size:13px; color:#334155; margin:0;">Replaces the saved window layout in all processed files with your <strong>current workspace setup</strong> upon saving.</p>
                 </div>
 
                 <!-- Delete Backups -->
                 <div style="flex:1 1 280px; margin:6px; background:#f8fafc; padding:16px; border-radius:8px; border:1px solid #e2e8f0; box-sizing:border-box;">
-                    <strong style="color:#0f172a; display:block; margin-bottom:4px;">Delete Backup Files</strong>
-                    <p style="font-size:13px; color:#334155; margin:0;">Scans and permanently deletes auto-saved backups (e.g., <code style="font-family:monospace;">.blend1</code>) to free up hard drive space.</p>
+                    <strong style="color:#0f172a; display:block; margin-bottom:4px;">Delete Backup Files (.blend1)</strong>
+                    <p style="font-size:13px; color:#334155; margin:0;">Scans and permanently deletes auto-saved backup files (e.g., <code style="font-family:monospace;">.blend1</code>, <code style="font-family:monospace;">.blend2</code>) matching your active directory filters or custom list.</p>
                 </div>
 
                 <!-- Purge -->
                 <div style="flex:1 1 280px; margin:6px; background:#f8fafc; padding:16px; border-radius:8px; border:1px solid #e2e8f0; box-sizing:border-box;">
                     <strong style="color:#0f172a; display:block; margin-bottom:4px;">Purge Unused Data</strong>
-                    <p style="font-size:13px; color:#334155; margin:0;">Performs a recursive "Orphans Purge", cleaning out unassigned materials, meshes, node groups, and textures.</p>
+                    <p style="font-size:13px; color:#334155; margin:0;">Performs a recursive orphans purge, removing unassigned materials, meshes, node groups, and textures from each file.</p>
                 </div>
 
                 <!-- Missing Files -->
                 <div style="flex:1 1 280px; margin:6px; background:#f8fafc; padding:16px; border-radius:8px; border:1px solid #e2e8f0; box-sizing:border-box;">
                     <strong style="color:#0f172a; display:block; margin-bottom:4px;">Find Missing Files</strong>
-                    <p style="font-size:13px; color:#334155; margin:0;">Automatically attempts to locate and relink broken image textures or external assets within a specified directory.</p>
+                    <p style="font-size:13px; color:#334155; margin:0;">Searches for missing external assets (textures, etc.) inside an optional <em>Search Path</em>. If left empty, defaults to the Source Directory.</p>
+                </div>
+
+                <!-- Run Script -->
+                <div style="flex:1 1 280px; margin:6px; background:#f8fafc; padding:16px; border-radius:8px; border:1px solid #e2e8f0; box-sizing:border-box;">
+                    <strong style="color:#0f172a; display:block; margin-bottom:4px;">Run Custom Script</strong>
+                    <p style="font-size:13px; color:#334155; margin:0;">Execute Python automation on every file from either an <em>External File</em> (<code style="font-family:monospace;">.py</code>) or an <em>Internal Text</em> block in Blender's Text Editor, with automatic 3D Viewport context override.</p>
                 </div>
 
                 <!-- Paths & Compression -->
                 <div style="flex:1 1 280px; margin:6px; background:#f8fafc; padding:16px; border-radius:8px; border:1px solid #e2e8f0; box-sizing:border-box;">
-                    <strong style="color:#0f172a; display:block; margin-bottom:4px;">Paths &amp; Compression</strong>
-                    <p style="font-size:13px; color:#334155; margin:0;">Convert all asset links to <em>Relative</em> or <em>Absolute</em> paths. Force files to save as <em>Compressed</em> (smaller) or <em>Decompressed</em> (faster loading).</p>
+                    <strong style="color:#0f172a; display:block; margin-bottom:4px;">File Paths &amp; Compression</strong>
+                    <p style="font-size:13px; color:#334155; margin:0;">Convert all asset links to <em>Relative</em> or <em>Absolute</em> paths, and force files to save as <em>Compress</em> (smaller) or <em>Decompress</em> (faster loads).</p>
                 </div>
             </div>
         </div>
 
-        <!-- 5. Execution & Safety -->
+        <!-- 05. Batch Rename Mode -->
         <div style="margin-bottom:40px;">
             <h2 style="font-size:20px; font-weight:700; color:#1e293b; margin-bottom:16px; display:flex; align-items:center;">
-                <span style="background:#eff6ff; color:#3b82f6; font-size:12px; padding:4px 8px; border-radius:6px; margin-right:12px;">05</span> Execution Modes
+                <span style="background:#eff6ff; color:#3b82f6; font-size:12px; padding:4px 8px; border-radius:6px; margin-right:12px;">05</span> Batch Rename Mode
+            </h2>
+            <p style="margin-bottom:20px; font-size:14px; color:#64748b;">Rename files and folders directly on disk without opening any <code style="font-family:monospace;">.blend</code> files. File extensions are always preserved automatically.</p>
+
+            <div style="display:flex; flex-wrap:wrap; margin:0 -6px; margin-bottom:16px;">
+                <div style="flex:1 1 280px; margin:6px; background:#f8fafc; padding:16px; border-radius:8px; border:1px solid #e2e8f0; box-sizing:border-box;">
+                    <strong style="color:#0f172a; display:block; margin-bottom:6px;">Target Options</strong>
+                    <ul style="font-size:13px; color:#334155; margin:0; padding-left:18px;">
+                        <li style="margin-bottom:4px;"><strong>Files / Directories / Both:</strong> Choose whether to rename files, subdirectories, or both. Directories are renamed bottom-up (deepest first) to keep nested paths valid.</li>
+                        <li><strong>Blend Files Only:</strong> Restricts file renaming strictly to <code style="font-family:monospace;">.blend</code> files.</li>
+                    </ul>
+                </div>
+
+                <div style="flex:1 1 280px; margin:6px; background:#f8fafc; padding:16px; border-radius:8px; border:1px solid #e2e8f0; box-sizing:border-box;">
+                    <strong style="color:#0f172a; display:block; margin-bottom:6px;">Rename Rules</strong>
+                    <ul style="font-size:13px; color:#334155; margin:0; padding-left:18px;">
+                        <li style="margin-bottom:4px;"><strong>Find &amp; Replace:</strong> Supports <em>Case Sensitive</em> matching and full <em>Use Regex</em> patterns.</li>
+                        <li style="margin-bottom:4px;"><strong>Prefix &amp; Suffix:</strong> Adds text to the start or end of the stem (before the file extension).</li>
+                        <li><strong>Case:</strong> Convert names to <em>lowercase</em>, <em>UPPERCASE</em>, or <em>Title Case</em>.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div style="background-color:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:14px 16px; font-size:13px; color:#334155;">
+                <strong style="color:#0f172a;">Tip:</strong> Use <strong style="color:#0f172a;">List Matching Targets</strong> to check which items pass your filters, then run <strong style="color:#0f172a;">Dry Run</strong> to preview every <code style="font-family:monospace;">old -&gt; new</code> rename in the System Console (or log file) before applying changes. Name collisions are automatically detected and skipped.
+            </div>
+        </div>
+
+        <!-- 06. Project Remap Mode -->
+        <div style="margin-bottom:40px;">
+            <h2 style="font-size:20px; font-weight:700; color:#1e293b; margin-bottom:16px; display:flex; align-items:center;">
+                <span style="background:#eff6ff; color:#3b82f6; font-size:12px; padding:4px 8px; border-radius:6px; margin-right:12px;">06</span> Project Remap Mode
+            </h2>
+            <p style="margin-bottom:20px; font-size:14px; color:#64748b;">Reorganize, move, or rename assets and folders across an entire Blender project without breaking external links. File Wrangler tracks files using fast, parallel <code style="font-family:monospace;">blake2b</code> content hashes saved to <code style="font-family:monospace;">file_wrangler_remap.json</code> in your Project Directory.</p>
+
+            <!-- 3-Stage Cards -->
+            <div style="margin-bottom:20px;">
+                <div style="background-color:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:18px; margin-bottom:12px;">
+                    <strong style="color:#0f172a; font-size:15px; display:block; margin-bottom:6px;">Step 1: Snapshot Project</strong>
+                    <p style="font-size:13px; color:#334155; margin:0 0 8px 0;">Set your <strong style="color:#0f172a;">Project Directory (Snapshot Root)</strong> and click <strong style="color:#0f172a;">Create Snapshot</strong> before moving or renaming anything. Optionally click <strong style="color:#0f172a;">List Files to Hash</strong> first to inspect the scanned files.</p>
+                    <p style="font-size:12px; color:#64748b; margin:0;">Automatically skips version-control folders (<code style="font-family:monospace;">.git</code>, <code style="font-family:monospace;">.svn</code>, <code style="font-family:monospace;">.hg</code>, <code style="font-family:monospace;">__pycache__</code>, <code style="font-family:monospace;">.snapshots</code>), empty files, internal logs, and the currently open <code style="font-family:monospace;">.blend</code> file. Once active, use the refresh or trash icons in the status bar to update or clear the snapshot.</p>
+                </div>
+
+                <div style="background-color:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:18px; margin-bottom:12px;">
+                    <strong style="color:#0f172a; font-size:15px; display:block; margin-bottom:6px;">Step 2: Reorganize on Disk</strong>
+                    <p style="font-size:13px; color:#334155; margin:0 0 8px 0;">Freely move or rename your files and folders using your OS file manager or File Wrangler's <strong style="color:#0f172a;">Rename</strong> mode. <strong style="color:#0f172a;">Do not edit or re-save files</strong> during this step, as modifying file contents changes their hash.</p>
+                    <p style="font-size:13px; color:#334155; margin:0;">Click <strong style="color:#0f172a;">Diff Changes</strong> at any time for a read-only report listing <em>Moved/Renamed</em>, <em>Modified</em>, <em>New</em>, <em>Missing/Deleted</em>, and <em>Unchanged</em> files.</p>
+                </div>
+
+                <div style="background-color:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:18px;">
+                    <strong style="color:#0f172a; font-size:15px; display:block; margin-bottom:6px;">Step 3: Remap .blend Files</strong>
+                    <p style="font-size:13px; color:#334155; margin:0 0 8px 0;">Updates the snapshot map with the new file locations and automatically relinks internal references across your targeted <code style="font-family:monospace;">.blend</code> files (using Directory Search + Filters or a Custom File List). Enable <strong style="color:#0f172a;">Make Paths Relative</strong> to keep remapped links portable.</p>
+                    <p style="font-size:13px; color:#334155; margin:0;"><strong style="color:#0f172a;">Supported References:</strong> Images, Linked Libraries (direct), VSE Strips (Image, Movie, Sound), Sounds, Movie Clips, Fonts, Cache Files (Alembic/USD), and Volumes (OpenVDB). Remapped <code style="font-family:monospace;">.blend</code> files are saved in-place without generating <code style="font-family:monospace;">.blend1</code> backups.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 07. Execution Modes & Safety -->
+        <div style="margin-bottom:40px;">
+            <h2 style="font-size:20px; font-weight:700; color:#1e293b; margin-bottom:16px; display:flex; align-items:center;">
+                <span style="background:#eff6ff; color:#3b82f6; font-size:12px; padding:4px 8px; border-radius:6px; margin-right:12px;">07</span> Execution Modes &amp; Safety
             </h2>
             
             <div style="margin-bottom:24px;">
                 <ul style="font-size:14px; padding-left:20px; color:#334155;">
-                    <li style="margin-bottom:12px;"><strong>Dry Run:</strong> Always use this first! It prints a list of affected files to the System Console/Log without making any actual changes.</li>
-                    <li style="margin-bottom:12px;"><strong>Start Batch Process:</strong> Runs the sequence interactively, allowing you to see progress and cancel at any time.</li>
-                    <li><strong>Run in Background:</strong> Spawns a separate, headless Blender instance to do the heavy lifting. This keeps your main UI completely responsive and protects your current session if a faulty file crashes the background worker.</li>
+                    <li style="margin-bottom:12px;"><strong>List Matches / List Targets:</strong> Instantly prints every file or directory targeted by your current settings and filters to the System Console (and log file) without opening or modifying any files.</li>
+                    <li style="margin-bottom:12px;"><strong>Dry Run:</strong> Runs the full workflow—opening files, testing scripts/actions/remaps, or simulating renames—while <strong>skipping all saves and disk modifications</strong>. Always verify with a Dry Run first!</li>
+                    <li style="margin-bottom:12px;"><strong>Interactive Mode (Default):</strong> Processes <code style="font-family:monospace;">.blend</code> files directly in your active Blender session with a progress indicator and Cancel button. Save any unsaved work before starting.</li>
+                    <li><strong>Background Mode:</strong> Spawns a separate, headless Blender instance per file. Keeps your main UI responsive, protects your current session if a faulty file crashes, and lets you cancel cleanly between files.</li>
                 </ul>
             </div>
 
@@ -144,23 +234,24 @@
                     <span style="font-size:18px; margin-right:8px;">⚠️</span> Important Warnings
                 </strong>
                 <ul style="margin:8px 0 0 20px; color:#881337; font-size:14px;">
-                    <li style="margin-bottom:4px;"><strong>ALWAYS BACK UP YOUR DATA</strong> before running an overwrite operation.</li>
-                    <li style="margin-bottom:4px;">Setting an <strong>Output Directory</strong> is the safest way to batch process.</li>
-                    <li>The "Delete Backup Files" operation bypasses the trash and is permanent.</li>
+                    <li style="margin-bottom:4px;"><strong>ALWAYS BACK UP YOUR DATA</strong> before running in-place overwrites, renames, or project remaps.</li>
+                    <li style="margin-bottom:4px;">Setting an <strong>Output Directory</strong> in Actions or Rename mode is the safest non-destructive workflow.</li>
+                    <li style="margin-bottom:4px;">The <strong>Delete Backup Files</strong> action bypasses the OS trash and is permanent.</li>
+                    <li>During <strong>Project Remap</strong>, never edit or re-save files between Step 1 (Snapshot) and Step 3 (Remap), or their content hashes will no longer match.</li>
                 </ul>
             </div>
         </div>
 
-        <!-- 6. Preferences -->
+        <!-- 08. Preferences -->
         <div style="margin-bottom:60px;">
             <h2 style="font-size:20px; font-weight:700; color:#1e293b; margin-bottom:16px; display:flex; align-items:center;">
-                <span style="background:#eff6ff; color:#3b82f6; font-size:12px; padding:4px 8px; border-radius:6px; margin-right:12px;">06</span> Preferences
+                <span style="background:#eff6ff; color:#3b82f6; font-size:12px; padding:4px 8px; border-radius:6px; margin-right:12px;">08</span> Preferences
             </h2>
-            <p style="font-size:14px; margin-bottom:12px;">Customize where File Wrangler appears in the UI:</p>
+            <p style="font-size:14px; margin-bottom:12px;">Customize where File Wrangler appears in the 3D Viewport Sidebar:</p>
             <ol style="font-size:14px; padding-left:20px; color:#334155;">
                 <li style="margin-bottom:6px;">Go to <strong>Edit &gt; Preferences &gt; Add-ons</strong>.</li>
-                <li style="margin-bottom:6px;">Locate the "File Wrangler" preferences.</li>
-                <li>Change the <strong>UI Tab Name</strong> field to move the tool to a different Sidebar category (e.g., "Pipeline").</li>
+                <li style="margin-bottom:6px;">Locate and expand the <strong>File Wrangler</strong> preferences.</li>
+                <li>Change the <strong>UI Tab Name</strong> field (default: <code style="background-color:#e2e8f0; color:#0f172a; padding:2px 6px; border-radius:4px; font-size:13px; font-family:monospace;">File Wrangler</code>) to move the panel to any Sidebar tab (e.g., <code style="background-color:#e2e8f0; color:#0f172a; padding:2px 6px; border-radius:4px; font-size:13px; font-family:monospace;">Pipeline</code>).</li>
             </ol>
         </div>
 
